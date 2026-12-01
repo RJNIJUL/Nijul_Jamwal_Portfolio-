@@ -71,6 +71,7 @@ const PROJECTS = [
     id: "rag-annual-report",
     number: "01",
     tag: "NLP & RETRIEVAL-AUGMENTED GENERATION",
+    filterTags: ["AI", "Python"],
     title: "RAG-Based Annual Report Analyst",
     shortDesc:
       "Retrieval-Augmented Generation application enabling natural-language question answering over corporate annual report PDFs exceeding 100 pages.",
@@ -81,6 +82,24 @@ const PROJECTS = [
       "Segmented extracted text into ~500-token chunks for balanced semantic context.",
       "Generated dense vector embeddings with Sentence Transformers and indexed them in FAISS.",
       "Retrieved the top-5 most relevant passages per query and synthesized answers via a locally hosted Ollama LLM inside a Streamlit interface.",
+    ],
+    detailedFeatures: [
+      {
+        title: "High-Volume PDF Ingestion (PyMuPDF)",
+        desc: "Extracts and cleans multi-page text across 100+ page annual financial filings while preserving page-level traceability.",
+      },
+      {
+        title: "Semantic Chunking & Dense Embeddings",
+        desc: "Splits document text into ~500-token windows and encodes them using Sentence Transformers for accurate semantic matching.",
+      },
+      {
+        title: "FAISS Vector Indexing & Top-5 Retrieval",
+        desc: "Retrieves the five highest-similarity passages per query to ground every generated answer in verified document context.",
+      },
+      {
+        title: "Local Ollama Inference & Streamlit UI",
+        desc: "Runs 100% locally via Ollama inside an interactive Streamlit application with zero external API dependencies.",
+      },
     ],
     metrics: [
       { label: "Document Scale", value: "100+ Pages" },
@@ -103,6 +122,7 @@ const PROJECTS = [
     id: "telco-churn",
     number: "02",
     tag: "SUPERVISED CLASSIFICATION & SQL ANALYTICS",
+    filterTags: ["ML", "Data Analytics", "Python"],
     title: "Telco Customer Churn Prediction & Retention Analytics",
     shortDesc:
       "End-to-end classification and SQL analytics workflow across 7,043 customer records to identify churn drivers and guide retention strategy.",
@@ -113,6 +133,24 @@ const PROJECTS = [
       "Queried churn cohorts using SQL and EDA, identifying customer tenure and contract type as primary churn predictors.",
       "Trained and benchmarked Logistic Regression, Decision Tree, and Random Forest classifiers.",
       "Translated model outputs into actionable retention recommendations for a subscriber base of over 7,000 customers.",
+    ],
+    detailedFeatures: [
+      {
+        title: "SQL Cohort & Exploratory Analysis",
+        desc: "Segmented 7,043 subscriber profiles across tenure brackets, billing methods, and service tiers to uncover primary attrition patterns.",
+      },
+      {
+        title: "Feature Engineering & Preprocessing",
+        desc: "Handled missing charge entries, encoded categorical service flags, and standardized numerical predictors across 21 features.",
+      },
+      {
+        title: "Multi-Model Classification Benchmark",
+        desc: "Evaluated Logistic Regression, Decision Tree, and Random Forest classifiers across Accuracy, Precision, Recall, and F1-score—reaching 81% accuracy and 60% F1-score.",
+      },
+      {
+        title: "Retention Strategy Mapping",
+        desc: "Isolated short tenure and month-to-month contracts as top churn indicators to prioritize targeted retention offers.",
+      },
     ],
     metrics: [
       { label: "Accuracy", value: "81%" },
@@ -132,9 +170,73 @@ const PROJECTS = [
     diagramType: "churn",
   },
   {
-    id: "retail-forecasting",
+    id: "ai-data-analyst",
     number: "03",
+    tag: "AGENTIC ANALYTICS, TEXT-TO-SQL & RAG SYSTEM",
+    filterTags: ["AI", "ML", "Data Analytics", "Python"],
+    title: "AI Data Analyst — Local Agentic Analytics & RAG System",
+    shortDesc:
+      "An end-to-end local AI Data Analyst built with LangGraph, DuckDB, FAISS, and Ollama. Enables users to upload CSV/Excel datasets, ask natural-language questions backed by zero-hallucination SQL execution, visualize trends, and train leakage-free ML models through a Gradio web app.",
+    problem:
+      "Standard LLM data tools often hallucinate numbers when asked to summarize spreadsheets directly. AI Data Analyst solves this by separating language understanding from mathematical computation: a stateful LangGraph router directs analytical questions to a read-only DuckDB SQL engine for exact calculations, while routing schema and business-rule questions to a FAISS vector search pipeline—running 100% locally via Ollama with zero paid API dependencies.",
+    workflow: [
+      "Built a conditional LangGraph StateGraph router that classifies user intent and routes queries between the DuckDB SQL node and FAISS RAG node.",
+      "Enforced structured JSON outputs via Pydantic so Ollama (qwen2.5:3b) generates validated, read-only SELECT queries executed directly on DuckDB.",
+      "Embedded dataset metadata, cleaning logs, and metric definitions using all-MiniLM-L6-v2 into a FAISS L2 index for semantic retrieval.",
+      "Developed a 3-tab Gradio web app supporting CSV/Excel uploads, Plotly charts, leakage-free Scikit-learn Random Forest modeling, and verified report exports.",
+    ],
+    detailedFeatures: [
+      {
+        title: "Agentic Workflow (LangGraph + LangChain)",
+        desc: "Built a conditional state graph (StateGraph) that classifies user intent and routes queries dynamically between the SQL analytics node and the RAG retrieval node.",
+      },
+      {
+        title: "Zero-Hallucination Text-to-SQL (DuckDB + Pydantic)",
+        desc: "Enforced structured JSON outputs via Pydantic so qwen2.5:3b generates pure, validated SELECT queries executed directly against an in-memory DuckDB database.",
+      },
+      {
+        title: "RAG Knowledge Base (FAISS + Sentence Transformers)",
+        desc: "Embedded dataset metadata, cleaning logs, and metric definitions using all-MiniLM-L6-v2 into a FAISS L2 index for semantic context retrieval.",
+      },
+      {
+        title: "Leakage-Free Machine Learning (Scikit-learn)",
+        desc: "Built an automated pipeline that detects Classification vs. Regression tasks from the target column, splits train/test sets prior to One-Hot Encoding to prevent data leakage, trains a Random Forest model, and outputs accuracy/R² scores and predictions.",
+      },
+      {
+        title: "Interactive UI & Grounded Reporting (Gradio + Plotly)",
+        desc: "Created a 3-tab Gradio interface supporting CSV/Excel uploads, automated data cleaning, interactive Plotly charts, and downloadable executive reports populated strictly from verified DuckDB queries.",
+      },
+    ],
+    metrics: [
+      { label: "SQL Engine", value: "DuckDB + Pydantic" },
+      { label: "Local Model", value: "Qwen 2.5 (3B)" },
+      { label: "Interface", value: "3-Tab Gradio" },
+    ],
+    tech: [
+      "Python",
+      "LangGraph",
+      "LangChain",
+      "Ollama (Qwen 2.5)",
+      "DuckDB",
+      "SQL",
+      "FAISS",
+      "Sentence Transformers",
+      "Scikit-learn",
+      "Pandas",
+      "NumPy",
+      "Plotly",
+      "Gradio",
+      "Pydantic",
+    ],
+    githubUrl: "https://github.com/RJNIJUL/AI-Data-Analyst-LangGraph-DuckDB-FAISS-Ollama-",
+    repoSlug: "RJNIJUL/AI-Data-Analyst-LangGraph-DuckDB-FAISS-Ollama-",
+    diagramType: "agentic",
+  },
+  {
+    id: "retail-forecasting",
+    number: "04",
     tag: "TIME-SERIES DEMAND FORECASTING & SQL",
+    filterTags: ["ML", "Data Analytics", "Python"],
     title: "Retail Sales Analytics & Demand Forecasting",
     shortDesc:
       "30-day retail demand forecasting pipeline built on 541,909 e-commerce transactions spanning 4,372 customers, 4,070 products, and 38 countries.",
@@ -145,6 +247,24 @@ const PROJECTS = [
       "Engineered 1-day and 7-day lag features alongside rolling 7-day averages using strict chronological train-test splitting.",
       "Benchmarked a Naive Baseline, Random Forest, and XGBoost across MAE, RMSE, and MAPE metrics.",
       "Conducted SQL revenue segmentation to pinpoint high-value product lines and international markets.",
+    ],
+    detailedFeatures: [
+      {
+        title: "Large-Scale Transaction Cleaning",
+        desc: "Processed 541,909 e-commerce invoices spanning 4,372 customers, 4,070 SKUs, and 38 international markets.",
+      },
+      {
+        title: "Leakage-Free Temporal Feature Engineering",
+        desc: "Constructed 1-day and 7-day lag features along with rolling 7-day averages paired with strict chronological train-test splitting.",
+      },
+      {
+        title: "Forecasting Model Benchmark",
+        desc: "Compared a Naive Baseline, Random Forest, and XGBoost across MAE, RMSE, and MAPE for a 30-day demand horizon.",
+      },
+      {
+        title: "SQL Revenue & Market Intelligence",
+        desc: "Executed SQL aggregations to isolate top revenue-contributing products and high-performing regional markets.",
+      },
     ],
     metrics: [
       { label: "Transactions", value: "541,909" },
@@ -166,12 +286,12 @@ const SKILL_GROUPS = [
     icon: Code2,
     accent: "crimson",
     items: [
-      { name: "Python", level: "Hands-on Experience", category: "Programming & Data" },
-      { name: "SQL", level: "Hands-on Experience", category: "Programming & Data" },
-      { name: "Pandas", level: "Hands-on Experience", category: "Programming & Data" },
-      { name: "NumPy", level: "Hands-on Experience", category: "Programming & Data" },
-      { name: "Data Cleaning & Preprocessing", level: "Hands-on Experience", category: "Programming & Data" },
-      { name: "Feature Engineering", level: "Hands-on Experience", category: "Programming & Data" },
+      { name: "Python", level: "Hands-on Experience" },
+      { name: "SQL & DuckDB", level: "Hands-on Experience" },
+      { name: "Pandas", level: "Hands-on Experience" },
+      { name: "NumPy", level: "Hands-on Experience" },
+      { name: "Data Cleaning & Preprocessing", level: "Hands-on Experience" },
+      { name: "Feature Engineering", level: "Hands-on Experience" },
     ],
   },
   {
@@ -180,28 +300,28 @@ const SKILL_GROUPS = [
     icon: Cpu,
     accent: "blue",
     items: [
-      { name: "Scikit-learn", level: "Hands-on Experience", category: "Machine Learning" },
-      { name: "Logistic Regression", level: "Hands-on Experience", category: "Machine Learning" },
-      { name: "Decision Tree", level: "Hands-on Experience", category: "Machine Learning" },
-      { name: "Random Forest", level: "Hands-on Experience", category: "Machine Learning" },
-      { name: "XGBoost", level: "Hands-on Experience", category: "Machine Learning" },
-      { name: "Classification & Forecasting", level: "Hands-on Experience", category: "Machine Learning" },
-      { name: "Model Evaluation (MAE/RMSE/F1)", level: "Hands-on Experience", category: "Machine Learning" },
+      { name: "Scikit-learn", level: "Hands-on Experience" },
+      { name: "Logistic Regression", level: "Hands-on Experience" },
+      { name: "Decision Tree", level: "Hands-on Experience" },
+      { name: "Random Forest", level: "Hands-on Experience" },
+      { name: "XGBoost", level: "Hands-on Experience" },
+      { name: "Classification & Forecasting", level: "Hands-on Experience" },
+      { name: "Model Evaluation (MAE/RMSE/F1/R²)", level: "Hands-on Experience" },
     ],
   },
   {
     id: "ai-nlp",
-    label: "AI, NLP & RAG",
+    label: "AI, Agents, NLP & RAG",
     icon: Brain,
     accent: "crimson",
     items: [
-      { name: "Retrieval-Augmented Generation (RAG)", level: "Hands-on Experience", category: "AI, NLP & RAG" },
-      { name: "PyMuPDF (PDF Extraction)", level: "Hands-on Experience", category: "AI, NLP & RAG" },
-      { name: "Text Chunking", level: "Hands-on Experience", category: "AI, NLP & RAG" },
-      { name: "Sentence Transformers", level: "Hands-on Experience", category: "AI, NLP & RAG" },
-      { name: "Embeddings & Semantic Search", level: "Hands-on Experience", category: "AI, NLP & RAG" },
-      { name: "FAISS Vector Indexing", level: "Hands-on Experience", category: "AI, NLP & RAG" },
-      { name: "Ollama (Local LLMs)", level: "Hands-on Experience", category: "AI, NLP & RAG" },
+      { name: "LangGraph & LangChain", level: "Hands-on Experience" },
+      { name: "Retrieval-Augmented Generation (RAG)", level: "Hands-on Experience" },
+      { name: "Text-to-SQL & Pydantic", level: "Hands-on Experience" },
+      { name: "Sentence Transformers", level: "Hands-on Experience" },
+      { name: "FAISS Vector Indexing", level: "Hands-on Experience" },
+      { name: "Ollama (Local LLMs)", level: "Hands-on Experience" },
+      { name: "PyMuPDF (PDF Extraction)", level: "Hands-on Experience" },
     ],
   },
   {
@@ -210,23 +330,23 @@ const SKILL_GROUPS = [
     icon: Wrench,
     accent: "blue",
     items: [
-      { name: "Matplotlib", level: "Hands-on Experience", category: "Visualization & Tools" },
-      { name: "Seaborn", level: "Hands-on Experience", category: "Visualization & Tools" },
-      { name: "Streamlit", level: "Hands-on Experience", category: "Visualization & Tools" },
-      { name: "Jupyter Notebook & VS Code", level: "Hands-on Experience", category: "Visualization & Tools" },
-      { name: "GitHub", level: "Hands-on Experience", category: "Visualization & Tools" },
-      { name: "MySQL & SQLite", level: "Hands-on Experience", category: "Visualization & Tools" },
+      { name: "Matplotlib & Seaborn", level: "Hands-on Experience" },
+      { name: "Plotly", level: "Hands-on Experience" },
+      { name: "Streamlit & Gradio", level: "Hands-on Experience" },
+      { name: "Jupyter Notebook & VS Code", level: "Hands-on Experience" },
+      { name: "GitHub", level: "Hands-on Experience" },
+      { name: "MySQL & SQLite", level: "Hands-on Experience" },
     ],
   },
   {
     id: "dl",
-    label: "Deep Learning & Agents",
+    label: "Deep Learning Familiarity",
     icon: Layers,
     accent: "crimson",
     items: [
-      { name: "TensorFlow", level: "Familiar", category: "Deep Learning & Agents" },
-      { name: "PyTorch", level: "Familiar", category: "Deep Learning & Agents" },
-      { name: "AI Agents", level: "Familiar", category: "Deep Learning & Agents" },
+      { name: "TensorFlow", level: "Familiar" },
+      { name: "PyTorch", level: "Familiar" },
+      { name: "Neural Networks (Fundamentals)", level: "Familiar" },
     ],
   },
 ];
@@ -1015,6 +1135,222 @@ function ProjectArchitectureIllustration({ type }) {
     );
   }
 
+  if (type === "agentic") {
+    return (
+      <svg viewBox="0 0 420 200" className="w-full h-full">
+        <defs>
+          <linearGradient id="agenticGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#DC2626" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#0EA5E9" stopOpacity="0.18" />
+          </linearGradient>
+        </defs>
+        <rect
+          x="10"
+          y="10"
+          width="400"
+          height="180"
+          rx="12"
+          fill="url(#agenticGrad)"
+          stroke="#27272A"
+        />
+        <text
+          x="26"
+          y="29"
+          fill="#A1A1AA"
+          fontSize="8.5"
+          fontFamily="monospace"
+        >
+          LANGGRAPH STATEGRAPH ROUTER • OLLAMA (QWEN 2.5)
+        </text>
+
+        {/* Left: User Query + Router */}
+        <rect
+          x="24"
+          y="58"
+          width="96"
+          height="52"
+          rx="6"
+          fill="#0F0F14"
+          stroke="#DC2626"
+          strokeWidth="1.3"
+        />
+        <text
+          x="72"
+          y="80"
+          textAnchor="middle"
+          fill="#FCA5A5"
+          fontSize="9"
+          fontFamily="monospace"
+        >
+          LANGGRAPH
+        </text>
+        <text
+          x="72"
+          y="94"
+          textAnchor="middle"
+          fill="#E4E4E7"
+          fontSize="7.5"
+          fontFamily="monospace"
+        >
+          Intent Router
+        </text>
+
+        {/* Branch lines */}
+        <path
+          d="M 120 74 L 154 52"
+          stroke="#38BDF8"
+          strokeWidth="1.4"
+          fill="none"
+        />
+        <path
+          d="M 120 94 L 154 114"
+          stroke="#DC2626"
+          strokeWidth="1.4"
+          fill="none"
+        />
+
+        {/* Top branch: DuckDB + Pydantic */}
+        <rect
+          x="154"
+          y="36"
+          width="116"
+          height="36"
+          rx="6"
+          fill="#09131C"
+          stroke="#38BDF8"
+          strokeWidth="1.2"
+        />
+        <text
+          x="212"
+          y="52"
+          textAnchor="middle"
+          fill="#7DD3FC"
+          fontSize="8.5"
+          fontFamily="monospace"
+        >
+          DuckDB + Pydantic
+        </text>
+        <text
+          x="212"
+          y="64"
+          textAnchor="middle"
+          fill="#A1A1AA"
+          fontSize="7"
+          fontFamily="monospace"
+        >
+          Validated SELECT SQL
+        </text>
+
+        {/* Bottom branch: FAISS RAG */}
+        <rect
+          x="154"
+          y="96"
+          width="116"
+          height="36"
+          rx="6"
+          fill="#140A0D"
+          stroke="#DC2626"
+          strokeWidth="1.2"
+        />
+        <text
+          x="212"
+          y="112"
+          textAnchor="middle"
+          fill="#FCA5A5"
+          fontSize="8.5"
+          fontFamily="monospace"
+        >
+          FAISS + MiniLM-L6
+        </text>
+        <text
+          x="212"
+          y="124"
+          textAnchor="middle"
+          fill="#A1A1AA"
+          fontSize="7"
+          fontFamily="monospace"
+        >
+          Schema & Rules RAG
+        </text>
+
+        {/* Merge to Gradio + Sklearn */}
+        <path
+          d="M 270 54 L 296 76"
+          stroke="#38BDF8"
+          strokeWidth="1.3"
+          fill="none"
+        />
+        <path
+          d="M 270 114 L 296 92"
+          stroke="#DC2626"
+          strokeWidth="1.3"
+          fill="none"
+        />
+
+        <rect
+          x="296"
+          y="54"
+          width="100"
+          height="60"
+          rx="6"
+          fill="#0F0F14"
+          stroke="#38BDF8"
+          strokeWidth="1.3"
+        />
+        <text
+          x="346"
+          y="76"
+          textAnchor="middle"
+          fill="#F4F4F5"
+          fontSize="8.5"
+          fontFamily="monospace"
+        >
+          3-TAB GRADIO
+        </text>
+        <text
+          x="346"
+          y="89"
+          textAnchor="middle"
+          fill="#38BDF8"
+          fontSize="7.5"
+          fontFamily="monospace"
+        >
+          Plotly + RF ML
+        </text>
+        <text
+          x="346"
+          y="101"
+          textAnchor="middle"
+          fill="#71717A"
+          fontSize="7"
+          fontFamily="monospace"
+        >
+          Verified Reports
+        </text>
+
+        <rect
+          x="24"
+          y="146"
+          width="372"
+          height="32"
+          rx="6"
+          fill="#0B0B0F"
+          stroke="#27272A"
+        />
+        <text
+          x="210"
+          y="165"
+          textAnchor="middle"
+          fill="#D4D4D8"
+          fontSize="8"
+          fontFamily="monospace"
+        >
+          Zero-Hallucination SQL • Leakage-Free Train/Test Split • 100% Local
+        </text>
+      </svg>
+    );
+  }
+
   return (
     <svg viewBox="0 0 420 200" className="w-full h-full">
       <rect
@@ -1031,7 +1367,14 @@ function ProjectArchitectureIllustration({ type }) {
       </text>
 
       <line x1="34" y1="138" x2="386" y2="138" stroke="#27272A" />
-      <line x1="255" y1="44" x2="255" y2="138" stroke="#DC2626" strokeDasharray="4 3" />
+      <line
+        x1="255"
+        y1="44"
+        x2="255"
+        y2="138"
+        stroke="#DC2626"
+        strokeDasharray="4 3"
+      />
       <text x="262" y="54" fill="#F87171" fontSize="7.5" fontFamily="monospace">
         Chronological Split
       </text>
@@ -1122,12 +1465,13 @@ export default function App() {
   const [photoError, setPhotoError] = useState(false);
   const [certErrors, setCertErrors] = useState({});
   const [selectedSkillTab, setSelectedSkillTab] = useState("all");
+  const [selectedProjectFilter, setSelectedProjectFilter] = useState("All");
 
   const [typedIndex, setTypedIndex] = useState(0);
   const titles = [
     "Data Scientist",
     "Machine Learning & NLP Engineer",
-    "RAG & Generative AI Builder",
+    "Agentic Analytics & RAG Builder",
   ];
 
   const [contactForm, setContactForm] = useState({
@@ -1197,6 +1541,12 @@ export default function App() {
     selectedSkillTab === "all"
       ? SKILL_GROUPS
       : SKILL_GROUPS.filter((g) => g.id === selectedSkillTab);
+
+  const projectFilters = ["All", "AI", "ML", "Data Analytics", "Python"];
+  const visibleProjects =
+    selectedProjectFilter === "All"
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.filterTags.includes(selectedProjectFilter));
 
   return (
     <div className="min-h-screen bg-[#060608] text-[#EDEAE4] selection:bg-red-700/40 selection:text-white relative overflow-x-hidden font-sans">
@@ -1389,8 +1739,9 @@ export default function App() {
                 </span>
                 . I enjoy transforming raw datasets into meaningful insights and
                 building end-to-end intelligent systems—from customer churn
-                classification and retail demand forecasting to Retrieval-Augmented
-                Generation (RAG) pipelines.
+                classification and local agentic Text-to-SQL analytics to
+                Retrieval-Augmented Generation (RAG) and demand forecasting
+                pipelines.
               </p>
 
               <div className="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-4">
@@ -1471,8 +1822,9 @@ export default function App() {
                 </span>
                 —from writing SQL queries and cleaning messy tabular records to
                 engineering lag features, evaluating classifiers, and building
-                local Retrieval-Augmented Generation (RAG) workflows with
-                PyMuPDF, Sentence Transformers, FAISS, and Ollama.
+                local Retrieval-Augmented Generation (RAG) and LangGraph
+                agentic analytics workflows with DuckDB, Sentence Transformers,
+                FAISS, and Ollama.
               </p>
               <p>
                 As an entry-level candidate, I bring curiosity, disciplined
@@ -1488,7 +1840,7 @@ export default function App() {
                 {
                   icon: Database,
                   title: "Data-First Thinking",
-                  desc: "Structured SQL querying, exploratory analysis, and leakage-free preprocessing.",
+                  desc: "Structured SQL & DuckDB querying, exploratory analysis, and leakage-free preprocessing.",
                   accent: "text-sky-400",
                 },
                 {
@@ -1500,7 +1852,7 @@ export default function App() {
                 {
                   icon: Brain,
                   title: "Applied NLP & RAG",
-                  desc: "Chunking, dense embeddings, FAISS indexing, and local LLM document Q&A.",
+                  desc: "LangGraph routing, Pydantic Text-to-SQL, dense embeddings, FAISS indexing, and local LLMs.",
                   accent: "text-red-400",
                 },
                 {
@@ -1841,19 +2193,41 @@ export default function App() {
               04 // Case Files &amp; Implementations
             </span>
           </div>
-          <div className="mb-10">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Featured Data Science &amp; AI Projects
-            </h2>
-            <p className="text-sm text-zinc-400 mt-2 max-w-2xl">
-              End-to-end systems built from raw datasets and PDFs, complete with
-              feature engineering, evaluation benchmarks, and source code
-              repositories.
-            </p>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+              <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                Featured Data Science &amp; AI Projects
+              </h2>
+              <p className="text-sm text-zinc-400 mt-2 max-w-2xl">
+                End-to-end systems built from raw datasets and PDFs, complete
+                with feature engineering, evaluation benchmarks, and source code
+                repositories.
+              </p>
+            </div>
+          </div>
+
+          {/* Project Category Filter Bar */}
+          <div className="flex flex-wrap items-center gap-2 mb-8">
+            {projectFilters.map((filter) => {
+              const active = selectedProjectFilter === filter;
+              return (
+                <button
+                  key={filter}
+                  onClick={() => setSelectedProjectFilter(filter)}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-mono tracking-wide transition-all border ${
+                    active
+                      ? "bg-red-600 border-red-500 text-white shadow-[0_0_20px_rgba(220,38,38,0.3)]"
+                      : "bg-[#0B0B0F] border-zinc-800 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700"
+                  }`}
+                >
+                  {filter === "All" ? "All Projects (4)" : filter}
+                </button>
+              );
+            })}
           </div>
 
           <div className="space-y-8">
-            {PROJECTS.map((project) => (
+            {visibleProjects.map((project) => (
               <article
                 key={project.id}
                 className="bg-[#0B0B0F]/95 border border-zinc-800/90 hover:border-red-900/60 rounded-2xl overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.45)] transition-all duration-300"
@@ -1861,7 +2235,7 @@ export default function App() {
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                   <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
                     <div>
-                      <div className="flex flex-wrap items-center gap-3 mb-2.5">
+                      <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
                         <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-red-600/20 border border-red-600/40 text-red-400">
                           CASE {project.number}
                         </span>
@@ -1965,7 +2339,7 @@ export default function App() {
                           key={m.label}
                           className="p-2.5 rounded-lg bg-zinc-900/70 border border-zinc-800/80 text-center"
                         >
-                          <div className="text-sm sm:text-base font-bold text-white font-mono">
+                          <div className="text-xs sm:text-sm font-bold text-white font-mono">
                             {m.value}
                           </div>
                           <div className="text-[10px] text-zinc-400 uppercase tracking-wider mt-0.5">
@@ -2250,7 +2624,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <p>© {new Date().getFullYear()} Nijul Jamwal. All rights reserved.</p>
           <p className="font-mono text-zinc-600">
-            Data Science • Machine Learning • NLP • RAG Systems
+            Data Science • Machine Learning • NLP • Agentic RAG Systems
           </p>
         </div>
       </footer>
@@ -2262,7 +2636,7 @@ export default function App() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#0B0B0F] border border-zinc-800 rounded-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto"
+            className="bg-[#0B0B0F] border border-zinc-800 rounded-2xl max-w-3xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-start justify-between gap-4 mb-4">
               <div>
@@ -2287,24 +2661,34 @@ export default function App() {
               />
             </div>
 
-            <p className="text-sm text-zinc-300 leading-relaxed mb-4">
-              {activeProjectModal.shortDesc}
-            </p>
+            <div className="mb-5">
+              <h4 className="text-xs font-mono uppercase tracking-wider text-red-400 mb-1.5">
+                Overview &amp; Problem Solved
+              </h4>
+              <p className="text-sm text-zinc-300 leading-relaxed">
+                {activeProjectModal.problem}
+              </p>
+            </div>
 
-            <h4 className="text-xs font-mono uppercase tracking-wider text-sky-400 mb-2">
-              Architecture &amp; Execution Steps
+            <h4 className="text-xs font-mono uppercase tracking-wider text-sky-400 mb-3">
+              Core Architecture &amp; Features
             </h4>
-            <ul className="space-y-2 mb-6">
-              {activeProjectModal.workflow.map((w, idx) => (
-                <li
+            <div className="space-y-2.5 mb-6">
+              {activeProjectModal.detailedFeatures.map((feat, idx) => (
+                <div
                   key={idx}
-                  className="flex items-start gap-2 text-xs sm:text-sm text-zinc-300"
+                  className="p-3.5 rounded-lg bg-zinc-900/70 border border-zinc-800/80"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
-                  <span>{w}</span>
-                </li>
+                  <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-white mb-1">
+                    <CheckCircle2 className="w-4 h-4 text-red-500 shrink-0" />
+                    <span>{feat.title}</span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed pl-6">
+                    {feat.desc}
+                  </p>
+                </div>
               ))}
-            </ul>
+            </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-zinc-800">
               <div className="flex flex-wrap gap-1.5">
